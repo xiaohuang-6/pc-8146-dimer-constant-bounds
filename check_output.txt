@@ -1,0 +1,49 @@
+=== PART I: ANALYTIC LOWER BOUND (256-bit flint.arb) ===
+Cycles verified (L>=8): 4-cyc={'4cyc_plaq': 4}, 6-cyc={'6cyc_str': 12, '6cyc_bent': 24, 'dropped': 8}, 8-cyc={'8cyc_plaq3': 16, '8cyc_str1': 64, 'dropped': 424, '8cyc_stag1': 32, '8cyc_plaq1': 16}
+B0 >= 0.4400758426, J_new >= 0.0055544039, ell_3 >= 0.4456302465
+Lavi-style 4-cyc reproduction (exact a*): J >= 0.0047649374, ell_3 >= 0.4448407801
+min(Q_hi - r_lo) = 8.332639e-05
+
+=== PART II-A: ALL-SECTOR CERTIFICATION (5,0,5) N=25 ===
+  (5,0,5) s= 0 |S|=    1 sub=      1 UB<=0.1787785055
+  (5,0,5) s= 1 |S|=    1 sub=     25 UB<=0.2365872524
+  (5,0,5) s= 2 |S|=    4 sub=    300 UB<=0.2806758355
+  (5,0,5) s= 3 |S|=   24 sub=   2300 UB<=0.3165948296
+  (5,0,5) s= 4 |S|=  102 sub=  12650 UB<=0.3465409015
+  (5,0,5) s= 5 |S|=  388 sub=  53130 UB<=0.3716912173
+  (5,0,5) s= 6 |S|= 1252 sub= 177100 UB<=0.3927661878
+  (5,0,5) s= 7 |S|= 3320 sub= 480700 UB<=0.4102405925
+  (5,0,5) s= 8 |S|= 7374 sub=1081575 UB<=0.4244396020
+  (5,0,5) s= 9 |S|=13868 sub=2042975 UB<=0.4355884367
+  (5,0,5) s=10 |S|=22108 sub=3268760 UB<=0.4438405312
+  (5,0,5) s=11 |S|=30064 sub=4457400 UB<=0.4492950876
+  (5,0,5) s=12 |S|=35070 sub=5200300 UB<=0.4520095976
+=> CERTIFIED (5,0,5) ALL-SECTORS: ell_3 <= 0.4520095976
+
+=== PART II-B: ALL-SECTOR CERTIFICATION (9,3,3) N=27 (L1 girth 12, S_3) ===
+  (9,3,3) s= 0 |S|=     1 sub=       1 UB<=0.1782693996
+  (9,3,3) s= 1 |S|=     1 sub=      27 UB<=0.2323826269
+  (9,3,3) s= 2 |S|=     5 sub=     351 UB<=0.2742686738
+  (9,3,3) s= 3 |S|=    28 sub=    2925 UB<=0.3087546870
+  (9,3,3) s= 4 |S|=   128 sub=   17550 UB<=0.3378153916
+  (9,3,3) s= 5 |S|=   536 sub=   80730 UB<=0.3625190480
+  (9,3,3) s= 6 |S|=  1912 sub=  296010 UB<=0.3835284054
+  (9,3,3) s= 7 |S|=  5612 sub=  888030 UB<=0.4012863811
+  (9,3,3) s= 8 |S|= 13906 sub= 2220075 UB<=0.4161015512
+  (9,3,3) s= 9 |S|= 29249 sub= 4686825 UB<=0.4281934048
+  (9,3,3) s=10 |S|= 52474 sub= 8436285 UB<=0.4377175969
+  (9,3,3) s=11 |S|= 80978 sub=13037895 UB<=0.4447820523
+  (9,3,3) s=12 |S|=107908 sub=17383860 UB<=0.4494576835
+  (9,3,3) s=13 |S|=124434 sub=20058300 UB<=0.4517860883
+=> CERTIFIED (9,3,3) ALL-SECTORS: ell_3 <= 0.4517860883
+
+=== PART II-C: SINGLE-SECTOR MIDPOINT COMPARISONS ===
+  ( 4, 0, 4) N=16 |K|=6 s= 8 |S|=   157 sec_UB<=0.4546724564
+  (19, 7, 1) N=19 |K|=3 s= 9 |S|=  1634 sec_UB<=0.4529936914
+  (21, 4, 1) N=21 |K|=3 s=10 |S|=  5612 sec_UB<=0.4525956053
+  (14, 4, 2) N=28 |K|=3 s=14 |S|=477702 sec_UB<=0.4519649916
+
+=== PART III: NEGATIVE TAMPER TESTS ===
+All 6/6 tamper tests passed: {'zero_entry_rc': 10, 'trailing_byte_rc': 9, 'bad_orbit_rc': 7, 'bad_magic_rc': 2, 'truncated_rc': 8, 'perturb_raised_ub': True}
+
+SUMMARY_JSON {"bracket_reduction_pct_lb": "16.2", "bracket_width_ub": "0.0061558419", "cmp_midpoints": {"cmp16_s8": "0.4546724564", "cmp19_s9": "0.4529936914", "cmp21_s10": "0.4525956053", "lat28_s14": "0.4519649916"}, "ell3_lower_bound": "0.4456302465", "ell3_upper_bound_lat25": "0.4520095976", "ell3_upper_bound_lat27": "0.4517860883", "gain_lower_vs_lavi_2026": "0.000854", "gain_upper_vs_he_2026": "0.000343", "lat25_sectors_verified": 13, "lat27_sectors_verified": 14, "status": "PASS", "tamper_tests": {"bad_magic_rc": 2, "bad_orbit_rc": 7, "perturb_raised_ub": true, "trailing_byte_rc": 9, "truncated_rc": 8, "zero_entry_rc": 10}}

@@ -1,0 +1,62 @@
+{
+  "problem_id": "PC-8146",
+  "problem_number": 8146,
+  "claim_type": "partial_result",
+  "title": "Tighter certified two-sided bounds on the cubic-lattice dimer constant: 0.4456302465 <= ell_3 <= 0.4517860883",
+  "summary": "Partial result for PC-8146 (does not decide polynomial-time computability of exact 3D box counts Z(L,M,N)). Strictly improves both the best known rigorous lower bound and upper bound on the cubic-lattice dimer constant ell_3, shrinking the rigorous gap by more than 16.2% (from 0.0073541574 to <= 0.0061558419). Upper bound (Theorems 1-3): generalizes Q. He (arXiv:2607.28810v2, 2026) from rectangular diagonal transfer layers to arbitrary sublattices L in Z^2 avoiding D-D, proves Property C symmetry compression under G_L = (Z^2/L) rtimes K_L, even-N midpoint reduction, and single-pass exact __uint128_t Collatz-Wielandt certification; certifies all 13/13 sectors of (5,0,5) (N=25, <= 0.4520095976) and all 14/14 sectors of the L1-girth-12 hexagonal Eisenstein lattice (9,3,3) (N=27, S_3, <= 0.4517860883, beating He's 0.452130 by > 0.000343). Lower bound (Theorem 4): retains 36 six-cycles (12 straight + 24 bent) and 128 eight-cycles (16 cube + 16 3x1-planar + 32 staggered + 64 straight) in the Heilmann-Lieb/Csikvari path identity on F_L (even L >= 8), bounded via coordinate bond-cut reflection positivity and an exact neighbor-partition identity; certified by 256-bit flint.arb enclosure as ell_3 >= 0.4456302465 (beating Y. Lavi's 6 Oct 2026 bound 0.444775842629... by > 0.000854).",
+  "ell3_lower_bound": "0.4456302465",
+  "ell3_upper_bound_lat25": "0.4520095976",
+  "ell3_upper_bound_lat27": "0.4517860883",
+  "bracket_width_ub": "0.0061558419",
+  "prior_records_compared": {
+    "minc_schrijver_1983_1998": "0.440075842629... (lower, doi:10.1080/03081088308817488, doi:10.1006/jctb.1997.1798)",
+    "csikvari_2016": "0.441075842629... (lower, doi:10.1007/s11856-016-1375-9)",
+    "lavi_2026_10_06": "0.444775842629... (lower, improvement > +0.000854)",
+    "ciucu_1998_lundow_2001": "0.457547 (upper)",
+    "he_2026_08_11_arXiv_2607_28810v2": "0.452130 (upper, improvement > -0.000343)"
+  },
+  "single_sector_comparisons_not_all_sector_bounds": {
+    "lat_4_0_4_N16_s8": "0.4546724564",
+    "lat_19_7_1_N19_s9": "0.4529936914",
+    "lat_21_4_1_N21_s10": "0.4525956053",
+    "lat_14_4_2_N28_s14": "0.4519649916"
+  },
+  "prior_issue_check": {
+    "pc_8146_solutions_in_github": 0,
+    "accepted_json_solutions_for_8146": 0
+  },
+  "verification": {
+    "command": "OMP_NUM_THREADS=8 PYTHON_BIN=python3 sh verify.sh",
+    "exit_code": 0,
+    "status": "PASS",
+    "lat25_sectors_verified": 13,
+    "lat27_sectors_verified": 14,
+    "tamper_tests_passed": 6,
+    "key_certificate_sha256": {
+      "lat27_s13.bin.gz": "fed47e2531d5dfe7be6f57a2ced673704de2693d195bc5cefc59d27f8b05bc91",
+      "lat25_s12.bin.gz": "deb79f7e2d5ebed6c74b5d756bc85890440f52522c6f378d6d3447b865f37ec9",
+      "lat28_s14.bin.gz": "d37cd02338ecae08c4edeae04f5131af416bbe0b7aef1cfb0c9d0cf0ed1182b6",
+      "cmp16_s8.bin.gz": "9d54a11feab1305e95fb6415e2b0e605e5a8e7a92745edf4dce9050cd21e4793",
+      "cmp19_s9.bin.gz": "efff0bc9db51bbbe0b39730cc16ae4f2440cd1291f35b166f389260c20de42a0",
+      "cmp21_s10.bin.gz": "b23d83b2e1732f8f7362829392c4e9489c714fc4573a9a3eba090a9072fceb58"
+    },
+    "files": [
+      "README.md",
+      "proof.md",
+      "verify_lower.py",
+      "verify_cert.cpp",
+      "solver_fast.cpp",
+      "verify.py",
+      "verify.sh",
+      "check_output.txt",
+      "candidate.json",
+      "log.md",
+      "certs_gz/"
+    ]
+  },
+  "caveats": [
+    "Partial result: does not settle whether exact free-boundary box counts Z(L,M,N) admit a uniform polynomial-time algorithm or are hard under a standard complexity assumption.",
+    "Upper-bound claims on ell_3 rely exclusively on the all-sector certified lattices (5,0,5) (13/13 sectors) and (9,3,3) (14/14 sectors). The four single-sector midpoint values (4,0,4), (19,7,1), (21,4,1), and (14,4,2) are explicitly labeled as single-sector comparisons only.",
+    "The analytic lower bound (Theorem 4) uses 256-bit flint.arb outward-rounded interval enclosure over n_q=4000, n_a=96, n_fp=4 and exhaustive enumeration of 4 four-cycles, 44 six-cycles (36 retained), and 552 eight-cycles in Z^3 (128 retained; on F_8 the additional wrap-around 8-cycle is dropped as positive), with far-cut isolation verified for all even L >= 8; it makes zero unproven assumptions."
+  ]
+}
