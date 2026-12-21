@@ -16,6 +16,13 @@ Runs and asserts:
          - (14,4,2) (N=28, sec=14).
   3. Negative tamper tests on temporary copies (bit-flip/zero-entry/trailing-byte/
      bad-orbit-count/over-tight-claim).
+  4. Exact / 256-bit flint.arb record comparisons against:
+         - Y. Lavi (6 Oct 2026): B0 + 47/10000 = 0.444775842629...
+         - Q. He (arXiv:2607.28810v2, 11 Aug 2026): 0.452130 (method basis)
+         - Huang et al., Epi (arXiv:2610.24944v1, 18 Oct 2026, App. A.4):
+           0.452010 published (approx. 0.452009597554483; reproduced by (5,0,5))
+         - Quantavane (12 Dec 2026, concurrent): 0.4520096 published
+           (exact ln(86802398578601 / 2^30) / 25 = 0.45200959815234875...).
 """
 import gzip
 import hashlib
@@ -235,31 +242,91 @@ def main():
     finally:
         shutil.rmtree(tmpdir, ignore_errors=True)
 
-    # Bracket summary (outward rounded)
+    # Bracket summary & exact record comparisons (Decimal for exact decimal literals, 256-bit arb for logs/ratios)
     lb_arb = arb(lb["ell3_new_floor_10"])
     ub_arb = arb(str(lat27_ub))
+    lb_dec = Decimal(lb["ell3_new_floor_10"])
+    width_exact_dec = lat27_ub - lb_dec
+    width_exact_arb = arb(str(width_exact_dec))
     width_ub = arb_ceil_dec(ub_arb - lb_arb, 10)
+    assert width_exact_dec <= width_ub
+
     B0_exact = (arb(3125) / arb(1296)).log() / arb(2)
     lavi_lb = B0_exact + arb(47) / arb(10000)
-    he_ub = arb("0.452130")
-    gain_lb = arb_floor_dec(lb_arb - lavi_lb, 6)
-    gain_ub = arb_floor_dec(he_ub - ub_arb, 6)
-    prev_width = he_ub - lavi_lb
-    red_pct = arb_floor_dec((arb(1) - (ub_arb - lb_arb) / prev_width) * 100, 1)
+
+    epi_pub_dec = Decimal("0.452010")
+    epi_pub = arb(str(epi_pub_dec))
+    epi_approx_dec = Decimal("0.452009597554483")
+    epi_approx = arb(str(epi_approx_dec))
+
+    qv_pub_dec = Decimal("0.4520096")
+    qv_pub = arb(str(qv_pub_dec))
+    qv_exact = (arb(86802398578601) / arb(2**30)).log() / arb(25)
+
+    he_pub_dec = Decimal("0.452130")
+    he_ub = arb(str(he_pub_dec))
 
     assert lb_arb < ub_arb
     assert lb_arb > lavi_lb
-    assert ub_arb < he_ub
+    assert ub_arb < epi_approx < qv_exact < qv_pub < epi_pub < he_ub
+
+    # Confirm (5,0,5) reproduces Huang et al. (Epi, arXiv:2610.24944v1, App. A.4) reported numerical precision
+    lat25_vs_epi_diff = abs(lat25_max - epi_approx)
+    assert lat25_vs_epi_diff < arb("1e-11")
+
+    gain_lb = arb_floor_dec(lb_arb - lavi_lb, 6)
+    gain_lb_10 = arb_floor_dec(lb_arb - lavi_lb, 10)
+    gain_ub_epi_exact = epi_pub_dec - lat27_ub
+    gain_ub_epi_approx_exact = epi_approx_dec - lat27_ub
+    gain_ub_qv_pub_exact = qv_pub_dec - lat27_ub
+    gain_ub_qv_exact_lb = arb_floor_dec(qv_exact - ub_arb, 10)
+    gain_ub_qv_exact_str = (qv_exact - ub_arb).str(12, radius=False)
+    gain_ub_he_exact = he_pub_dec - lat27_ub
+    gain_ub_he = arb_floor_dec(he_ub - ub_arb, 6)
+
+    def narrowing_stats(cmp_ub):
+        prev_w = cmp_ub - lavi_lb
+        pct = (arb(1) - width_exact_arb / prev_w) * 100
+        pct_str = pct.str(12, radius=False)
+        pct_round2 = Decimal(pct.str(20, radius=False)).quantize(Decimal("0.01"))
+        return prev_w, pct_str, arb_floor_dec(pct, 2), pct_round2
+
+    w_epi, pct_epi_str, pct_epi_fl2, pct_epi_r2 = narrowing_stats(epi_pub)
+    w_epi_a, pct_epi_a_str, pct_epi_a_fl2, pct_epi_a_r2 = narrowing_stats(epi_approx)
+    w_qv_p, pct_qv_p_str, pct_qv_p_fl2, pct_qv_p_r2 = narrowing_stats(qv_pub)
+    w_qv_e, pct_qv_e_str, pct_qv_e_fl2, pct_qv_e_r2 = narrowing_stats(qv_exact)
+    w_he, pct_he_str, pct_he_fl2, pct_he_r2 = narrowing_stats(he_ub)
+
+    print("\n=== PART IV: LITERATURE RECORD COMPARISONS (EXACT / 256-bit flint.arb) ===")
+    print(f"New bracket: [{lb_dec}, {lat27_ub}] (exact width = {width_exact_dec}, outward-rounded <= {width_ub})")
+    print(f"Lavi (6 Oct 2026) lower bound: B0 + 47/10000 = {lavi_lb.str(18, radius=False)} (gain >= +{gain_lb_10})")
+    print(f"(5,0,5) vs Epi App. A.4 (~0.452009597554483): lat25_s12 = {lat25_max.str(18, radius=False)}, |diff| = {lat25_vs_epi_diff.str(6, radius=False)}")
+    print(f"vs Epi (arXiv:2610.24944v1, App. A.4) published 0.452010: prior width ~ {w_epi.str(12, radius=False)}, upper gain = {gain_ub_epi_exact}, narrowing = {pct_epi_str}% (approx {pct_epi_r2}%)")
+    print(f"vs Epi unrounded ~0.452009597554483: prior width ~ {w_epi_a.str(12, radius=False)}, upper gain = {gain_ub_epi_approx_exact}, narrowing = {pct_epi_a_str}% (approx {pct_epi_a_r2}%)")
+    print(f"vs Quantavane (12 Dec 2026, concurrent) published 0.4520096: prior width ~ {w_qv_p.str(12, radius=False)}, upper gain = {gain_ub_qv_pub_exact}, narrowing = {pct_qv_p_str}% (approx {pct_qv_p_r2}%)")
+    print(f"vs Quantavane exact ln(86802398578601/2^30)/25 = {qv_exact.str(20, radius=False)}: prior width ~ {w_qv_e.str(12, radius=False)}, upper gain = {gain_ub_qv_exact_str} (>= {gain_ub_qv_exact_lb}), narrowing = {pct_qv_e_str}% (approx {pct_qv_e_r2}%)")
+    print(f"vs He (arXiv:2607.28810v2, 11 Aug 2026) 0.452130: prior width ~ {w_he.str(12, radius=False)}, upper gain = {gain_ub_he_exact}, narrowing = {pct_he_str}% (approx {pct_he_r2}%)")
 
     summary = {
         "status": "PASS",
         "ell3_lower_bound": lb["ell3_new_floor_10"],
         "ell3_upper_bound_lat25": str(lat25_ub),
         "ell3_upper_bound_lat27": str(lat27_ub),
+        "bracket_width_exact": str(width_exact_dec),
         "bracket_width_ub": str(width_ub),
         "gain_lower_vs_lavi_2026": str(gain_lb),
-        "gain_upper_vs_he_2026": str(gain_ub),
-        "bracket_reduction_pct_lb": str(red_pct),
+        "gain_lower_vs_lavi_2026_10": str(gain_lb_10),
+        "gain_upper_vs_epi_2026_pub": str(gain_ub_epi_exact),
+        "gain_upper_vs_epi_2026_approx": str(gain_ub_epi_approx_exact),
+        "gain_upper_vs_quantavane_2026_pub": str(gain_ub_qv_pub_exact),
+        "gain_upper_vs_quantavane_2026_exact_lb": str(gain_ub_qv_exact_lb),
+        "gain_upper_vs_he_2026": str(gain_ub_he),
+        "gain_upper_vs_he_2026_exact": str(gain_ub_he_exact),
+        "bracket_reduction_pct_lb": str(pct_epi_fl2),
+        "bracket_reduction_pct_vs_epi_2026_pub_round2": str(pct_epi_r2),
+        "bracket_reduction_pct_vs_quantavane_2026_pub_round2": str(pct_qv_p_r2),
+        "bracket_reduction_pct_vs_quantavane_2026_exact_round2": str(pct_qv_e_r2),
+        "bracket_reduction_pct_vs_he_2026_round2": str(pct_he_r2),
         "lat25_sectors_verified": len(lat25_rows),
         "lat27_sectors_verified": len(lat27_rows),
         "cmp_midpoints": {k: v["ub_10"] for k, v in cmp_rows.items()},

@@ -3,17 +3,33 @@
   "problem_number": 8146,
   "claim_type": "partial_result",
   "title": "Tighter certified two-sided bounds on the cubic-lattice dimer constant: 0.4456302465 <= ell_3 <= 0.4517860883",
-  "summary": "Partial result for PC-8146 (does not decide polynomial-time computability of exact 3D box counts Z(L,M,N)). Strictly improves both the best known rigorous lower bound and upper bound on the cubic-lattice dimer constant ell_3, shrinking the rigorous gap by more than 16.2% (from 0.0073541574 to <= 0.0061558419). Upper bound (Theorems 1-3): generalizes Q. He (arXiv:2607.28810v2, 2026) from rectangular diagonal transfer layers to arbitrary sublattices L in Z^2 avoiding D-D, proves Property C symmetry compression under G_L = (Z^2/L) rtimes K_L, even-N midpoint reduction, and single-pass exact __uint128_t Collatz-Wielandt certification; certifies all 13/13 sectors of (5,0,5) (N=25, <= 0.4520095976) and all 14/14 sectors of the L1-girth-12 hexagonal Eisenstein lattice (9,3,3) (N=27, S_3, <= 0.4517860883, beating He's 0.452130 by > 0.000343). Lower bound (Theorem 4): retains 36 six-cycles (12 straight + 24 bent) and 128 eight-cycles (16 cube + 16 3x1-planar + 32 staggered + 64 straight) in the Heilmann-Lieb/Csikvari path identity on F_L (even L >= 8), bounded via coordinate bond-cut reflection positivity and an exact neighbor-partition identity; certified by 256-bit flint.arb enclosure as ell_3 >= 0.4456302465 (beating Y. Lavi's 6 Oct 2026 bound 0.444775842629... by > 0.000854).",
+  "summary": "Partial result for PC-8146 (does not decide polynomial-time computability of exact 3D box counts Z(L,M,N)). Strictly improves both the best known published rigorous lower bound (Y. Lavi, 6 Oct 2026: 0.444775842629...) and upper bound (Huang et al., Epi, arXiv:2610.24944v1, 18 Oct 2026, App. A.4: 0.452010), shrinking the rigorous bracket width by approximately 14.91% (14.905890...%, from ~0.0072341574 to 0.0061558418, outward-rounded <= 0.0061558419; or approximately 14.90% narrowing and ~0.00022351 upper gain relative to the concurrent Quantavane result dated 12 Dec 2026, 0.4520096). Upper bound (Theorems 1-3): generalizes Q. He (arXiv:2607.28810v2, 2026, 0.452130) from rectangular diagonal transfer layers to arbitrary sublattices L in Z^2 avoiding D-D, proves Property C symmetry compression under G_L = (Z^2/L) rtimes K_L, even-N midpoint reduction, and single-pass exact __uint128_t Collatz-Wielandt certification; certifies all 13/13 sectors of (5,0,5) (N=25, <= 0.4520095976, unrounded 0.452009597555070..., reproducing the earlier reported numerical precision of Huang et al., Epi, App. A.4: ~0.452009597554483) and all 14/14 sectors of the L1-girth-12 hexagonal Eisenstein lattice (9,3,3) (N=27, S_3, <= 0.4517860883, improving Epi's published 0.452010 by exactly 0.0002239117, concurrent Quantavane 0.4520096 by 0.0002235117 / exact 0.0002235099, and He's 0.452130 by 0.0003439117). Lower bound (Theorem 4): retains 36 six-cycles (12 straight + 24 bent) and 128 eight-cycles (16 cube + 16 3x1-planar + 32 staggered + 64 straight) in the Heilmann-Lieb/Csikvari path identity on F_L (even L >= 8), bounded via coordinate bond-cut reflection positivity and an exact neighbor-partition identity; certified by 256-bit flint.arb enclosure as ell_3 >= 0.4456302465 (beating Y. Lavi's 6 Oct 2026 bound 0.444775842629... by > 0.000854).",
   "ell3_lower_bound": "0.4456302465",
   "ell3_upper_bound_lat25": "0.4520095976",
   "ell3_upper_bound_lat27": "0.4517860883",
+  "bracket_width_exact": "0.0061558418",
   "bracket_width_ub": "0.0061558419",
   "prior_records_compared": {
     "minc_schrijver_1983_1998": "0.440075842629... (lower, doi:10.1080/03081088308817488, doi:10.1006/jctb.1997.1798)",
     "csikvari_2016": "0.441075842629... (lower, doi:10.1007/s11856-016-1375-9)",
     "lavi_2026_10_06": "0.444775842629... (lower, improvement > +0.000854)",
     "ciucu_1998_lundow_2001": "0.457547 (upper)",
-    "he_2026_08_11_arXiv_2607_28810v2": "0.452130 (upper, improvement > -0.000343)"
+    "he_2026_08_11_arXiv_2607_28810v2": "0.452130 (upper, method basis; historical improvement 0.0003439117, 16.29% narrowing vs [Lavi, He])",
+    "huang_et_al_epi_2026_10_18_arXiv_2610_24944v1_app_A4": "0.452010 published (approx. 0.452009597554483 unrounded; (5,0,5) reproduces this numerical precision; (9,3,3) improves published 0.452010 by exactly 0.0002239117, 14.905890% / ~14.91% narrowing vs [Lavi, 0.452010])",
+    "quantavane_2026_12_12_concurrent": "0.4520096 published (exact ln(86802398578601/2^30)/25 = 0.45200959815234875...; concurrent result, https://quantavane.com/results/new/dimer-constant-z3-0-4520096/; (9,3,3) improves by 0.0002235117 vs published / 0.0002235099 vs exact, i.e. ~0.00022351, and ~14.90% narrowing)"
+  },
+  "record_comparisons_exact": {
+    "gain_lower_vs_lavi_2026_10": "0.0008544038",
+    "gain_upper_vs_epi_2026_pub": "0.0002239117",
+    "gain_upper_vs_epi_2026_approx": "0.000223509254483",
+    "gain_upper_vs_quantavane_2026_pub": "0.0002235117",
+    "gain_upper_vs_quantavane_2026_exact_lb": "0.0002235098",
+    "gain_upper_vs_he_2026_exact": "0.0003439117",
+    "narrowing_pct_vs_epi_2026_pub": "14.905890%",
+    "narrowing_pct_vs_epi_2026_approx": "14.901156%",
+    "narrowing_pct_vs_quantavane_2026_pub": "14.901185%",
+    "narrowing_pct_vs_quantavane_2026_exact": "14.901163%",
+    "narrowing_pct_vs_he_2026": "16.294397%"
   },
   "single_sector_comparisons_not_all_sector_bounds": {
     "lat_4_0_4_N16_s8": "0.4546724564",
@@ -56,7 +72,7 @@
   },
   "caveats": [
     "Partial result: does not settle whether exact free-boundary box counts Z(L,M,N) admit a uniform polynomial-time algorithm or are hard under a standard complexity assumption.",
-    "Upper-bound claims on ell_3 rely exclusively on the all-sector certified lattices (5,0,5) (13/13 sectors) and (9,3,3) (14/14 sectors). The four single-sector midpoint values (4,0,4), (19,7,1), (21,4,1), and (14,4,2) are explicitly labeled as single-sector comparisons only.",
+    "Upper-bound claims on ell_3 rely exclusively on the all-sector certified lattices (5,0,5) (13/13 sectors) and (9,3,3) (14/14 sectors). The (5,0,5) bound (0.4520095976, unrounded 0.452009597555070...) reproduces the earlier reported numerical precision of Huang et al., Epi (arXiv:2610.24944v1, Appendix A.4: ~0.452009597554483, published 0.452010), and the concurrent Quantavane (12 Dec 2026) 5x5 result reports 0.4520096 (not peer reviewed, not a Lean proof). The four single-sector midpoint values (4,0,4), (19,7,1), (21,4,1), and (14,4,2) are explicitly labeled as single-sector comparisons only.",
     "The analytic lower bound (Theorem 4) uses 256-bit flint.arb outward-rounded interval enclosure over n_q=4000, n_a=96, n_fp=4 and exhaustive enumeration of 4 four-cycles, 44 six-cycles (36 retained), and 552 eight-cycles in Z^3 (128 retained; on F_8 the additional wrap-around 8-cycle is dropped as positive), with far-cut isolation verified for all even L >= 8; it makes zero unproven assumptions."
   ]
 }
